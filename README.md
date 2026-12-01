@@ -1,6 +1,6 @@
 # Hyperwave Command Center
 
-**Version 0.9.7.9-beta** · by TaiiRepublic · free for every streamer
+**Version 0.9.7.12-beta** · by TaiiRepublic · free for every streamer
 
 Hyperwave Command Center is a complete streamer suite in one small Windows app. It's built to replace StreamElements-style tools, but it's simpler, it runs on your own PC, and it works across **Twitch, Kick, YouTube and TikTok** at the same time.
 
@@ -218,7 +218,7 @@ Click **Create**. Then click **Manage**, copy the **Client ID**, paste it into *
 3. Click **Authorize**.
 
 The page updates by itself. One sign-in covers alerts, chatbot replies, clips, category changes and mod tools. It asks for these Twitch permissions:
-`clips:edit` `user:write:chat` `channel:manage:broadcast` `moderator:read:followers` `channel:read:subscriptions` `bits:read` `channel:manage:redemptions` `moderator:manage:banned_users` `moderator:manage:chat_messages` `moderator:read:chatters` `moderator:manage:warnings` `user:manage:blocked_users` `user:read:moderated_channels` `channel:read:redemptions`
+`clips:edit` `user:write:chat` `channel:manage:broadcast` `moderator:read:followers` `channel:read:subscriptions` `bits:read` `channel:manage:redemptions` `moderator:manage:banned_users` `moderator:manage:chat_messages` `moderator:read:chatters` `moderator:manage:warnings` `user:manage:blocked_users` `user:read:moderated_channels` `channel:read:redemptions` `channel:manage:raids` `user:read:follows`
 
 The last five are for Sensors (viewer lists, warnings, blocks, the channels you mod, and channel point redeems). **Signed in before 0.6.1-beta?** Click **Sign in again** once to add them.
 
@@ -406,7 +406,7 @@ Everything saves by itself, and every overlay updates at once with no refresh ne
   - their **sound**: a built-in one, one of your sounds, or **⬆ Upload a sound…**. For **Chat only** people the sound still plays on stream, with nothing shown (pick **No sound** for silence).
 
   The first time they chat in each stream, they're greeted the way you picked. Add more than one greeting for the same person and one is picked at random each time they show up. **Test their greeting** does the real thing: it plays their alert or sound in OBS and posts their line in your real chat, then says whether each part worked (and why not, if it didn't). **✓ Greeted this stream** shows who has been greeted, and **Greet again** lets them be greeted once more. **▶** plays their sound, and the switch turns a greeting off without deleting it. People on the list get their greeting instead of the First chatter alert. The chat message goes to the platform they chatted on (TikTok doesn't let apps post in chat, so TikTok viewers only get the alert).
-- Both look like any other alert: set the panel, words, spot on your stream and sound on the right. Every special greeting shares one look. A new stream starts when you go live on Twitch, when you click **New session** on the Command Center page, or after 8 quiet hours.
+- Both look like any other alert: set the panel, words, spot on your stream and sound on the right. Each special greeting has its own look: pick the person on the left, and what you change (picture or video, words, time on screen, sound) is just for them. **Use this look for every greeting** gives everyone the picked person's look. A new stream starts when you go live on Twitch, when you click **New session** on the Command Center page, or after 8 quiet hours.
 
 ### Make an alert in four steps
 
@@ -501,6 +501,15 @@ Under the overlays and the widget library:
 - **Your OBS links** has the links for your first overlays and for **Alerts only**, ready to copy.
 - **On-screen controls:** **Restart countdowns** resets every Countdown widget, and **Roll the credits** rolls every End credits widget from the top with this stream's latest supporters. A deck button or a chat command (action **Roll the end credits**) does the same.
 
+### 🚀 Raid out (Twitch)
+
+The **Raid out** card on the Command Center page starts a raid without leaving Hyperwave. Type the channel (or pick one of the live channels you follow under the box) and click **Raid**.
+
+- **Twitch counts down before every raid, and only Twitch can skip it.** Apps can start a raid or cancel it, but can't send it early. While it counts down the card shows the time left, **Raid now on Twitch ↗**, **Cancel raid** and **Open their channel**. To go right away: click **Raid now on Twitch ↗**, then **Raid Now** on the purple raid bar at the top of your Twitch chat. Leave it and the raid goes by itself when the countdown ends.
+- **⚙** on the card: a chat message to post when the raid starts (`{target}` is the channel you raid, empty = nothing), an OBS scene to switch to (or **Don't switch**), and **Roll the End credits when a raid starts**.
+- If the card says Twitch needs another permission, go to **Connections → Twitch** and click **Sign in again** once.
+
+
 Two overlays come ready made: **Main HUD** and **Be Right Back**. **+ New overlay** offers these templates:
 - **Blank**
 - **Gameplay HUD**
@@ -570,7 +579,7 @@ The **History** box under the Console lists every spin: the time, who set it off
 | 🖼 Picture / video | Logo, frame, GIF or transparent WebM | File or link, fit, opacity, rounded corners, slow spin |
 | 🎵 Now playing | The song playing, with art and progress | Font, colours, "requested by", hide when idle |
 | 🎉 Emote wall | Emotes from chat float, rain or pop | Emote size, most at once, seconds, motion |
-| 🎬 End credits | Rolls everyone who raided, subbed, gifted, cheered, used Power-ups, tipped and followed this stream, plus top chatters and your own special thanks. Built fresh every time it rolls and every time OBS shows its scene | Title, line under it, who to thank, amounts, special thanks, last line, columns, font, colours, background, speed, start rolling (when shown / only when rolled), at the end (start again / stop on the last line / disappear) |
+| 🎬 End credits | Rolls everyone who raided, subbed, gifted, cheered, used Power-ups, tipped and followed this stream, plus top chatters and your own special thanks. Chat bots (and any names you list) are left out. Built fresh every time it rolls and every time OBS shows its scene | Title, line under it, who to thank, amounts, leave out bots, leave out these names, special thanks, last line, columns, font, colours, background, speed, start rolling (when shown / only when rolled), at the end (start again / stop on the last line / disappear) |
 | 📰 Ticker | A line of your text, recent events, and the **latest values** (latest bits, sub, raid, tip… with their amounts) or the **top this stream** | What it shows (tick any mix), which ones, show values, **motion** (Scroll, Slide up one at a time, Fade, Typewriter), speed or seconds on each, colours |
 | 🕑 Clock | Your local time | **Style** (Digital, LCD, Analog hands, Time with the date, Flip clock), 12/24 h, seconds |
 | 🌐 Web page | Any page inside your overlay | Address (e.g. your Hyperwave Chat design link) |
@@ -906,6 +915,16 @@ The full guide is in `docs/Music-Deck-DJ-Guide.md`.
 
 ---
 
+### 🎬 Clips
+
+Open **Clips** in the menu. Every clip you take shows up there: the OBS replay the **Clip** button saves, the Twitch clip link when it makes one, and any video you drop on the page.
+
+- **Your Twitch clips:** the card at the top lists every clip made on your channel (by you, your mods or your viewers) for the last 7, 30, 90 or 365 days. **Save to PC** downloads the real video into the folder shown (click **Choose folder…** to change it). Tick **Save new clips to my PC by themselves** to have new ones saved every few minutes while Command Center runs. If it asks for one more permission, go to **Connections → Twitch** and click **Sign in again**.
+- **Meld Studio or another app that saves clips:** click **Choose folder…** next to *Using Meld Studio, NVIDIA or another app…* and pick the folder that app saves its clips in. Every new video saved there after that shows up in Clips by itself. **Stop** turns it off.
+- **Make vertical** makes a 1080 × 1920 copy for Shorts, Reels and TikTok. Pick **Center**, **Webcam on top** (drag the box over your webcam, drag its corner to resize) or **Whole video, blurred sides**, and set where it starts and ends. The first time, Command Center downloads the free ffmpeg video tool (about 150 MB).
+- **Post** sends a clip to the places you've linked under **Clips → Social connections**: YouTube (Shorts and videos, using the Google sign-in from Sensors), your Facebook Page and Instagram Reels (your own free Meta app), Bluesky (an app password) and Discord (a channel webhook). Each post shows its progress at the top of the page, then a ✓ (with a link to the post where the site gives one). TikTok and X don't allow personal tools to post: use **⬇ Download** and upload it there yourself.
+- **🗑** removes a clip from the list. Videos you dropped in are deleted; OBS replays, saved Twitch clips and clips from your folder stay on your PC.
+
 ## 15. Coming from Hyperwave Station or Hyperwave Sensors
 
 **Settings → Bring over Hyperwave Station or Hyperwave Sensors** moves your whole setup in one click.
@@ -1060,7 +1079,23 @@ Command keeps Hyperwave Station's protections:
 | `!timer` does nothing | Check the **Chat timer** switch is on and who can use it (Mods by default). Viewers who can't use it are ignored quietly. |
 | The giveaway wheel or timer makes no sound | Sounds play from the overlay's own Browser source. In OBS, tick **Control audio via OBS** on it and check it isn't muted in the Audio Mixer. |
 | Windows SmartScreen warning | **More info → Run anyway**. |
+| `HyperwaveCommand.exe` disappeared, or an update said your antivirus removed it | Your antivirus mistook it for a threat. See **If your antivirus blocks Command Center** below. |
 | Fonts look plain | Chakra Petch and Inter are built in. Other fonts load from Google Fonts and need internet. |
+
+### If your antivirus blocks Command Center
+
+Command Center is free and made by one streamer, so it isn't signed by a big software company. Now and then an antivirus mistakes a new version for a threat and removes it, usually right after an update. Nothing is wrong with your PC or your settings.
+
+1. Open your antivirus. For Windows Security: **Start → Windows Security → Virus & threat protection → Protection history**. Other antivirus apps call it **Quarantine**, **Vault** or **Threat history**.
+2. Find `HyperwaveCommand.exe` and choose **Restore** or **Allow on device**.
+3. Add your whole Command Center folder as an exclusion, so it doesn't happen again on the next update. For Windows Security: **Virus & threat protection → Manage settings → Exclusions → Add or remove exclusions → Add an exclusion → Folder**, then pick the folder. Other antivirus apps call it **Exceptions** or **Allowed list**.
+4. Start Command Center again.
+
+If the update put your old version back and showed a message about your antivirus, do steps 1 to 3, then run the update again.
+
+If `HyperwaveCommand.exe` is gone and nothing was put back, look in the folder for `HyperwaveCommand.exe.old` and rename it to `HyperwaveCommand.exe` (and `HyperwaveCommand.exe.old.sig` to `HyperwaveCommand.exe.sig` if it's there). Or download the latest zip from GitHub and copy its files over your folder. Your settings stay as they are either way.
+
+Please let TaiiRepublic know which antivirus flagged it, so it can be reported as a false alarm. o7
 
 ---
 
