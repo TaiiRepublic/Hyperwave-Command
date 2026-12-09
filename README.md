@@ -1,6 +1,6 @@
 # Hyperwave Command Center
 
-**Version 0.9.7.12-beta** · by TaiiRepublic · free for every streamer
+**Version 0.9.7.15-beta** · by TaiiRepublic · free for every streamer
 
 Hyperwave Command Center is a complete streamer suite in one small Windows app. It's built to replace StreamElements-style tools, but it's simpler, it runs on your own PC, and it works across **Twitch, Kick, YouTube and TikTok** at the same time.
 
@@ -897,6 +897,7 @@ Everything from Hyperwave Station 2.0 is built in, as three tools under **Hyperw
 
 **"Now playing" messages** (bottom of the Music page):
 - **Hide "Now playing" in my chat overlay** stops every Hyperwave Chat overlay from showing each new song (song requests still show). Each chat design also has its own **Announce each new song** switch.
+- **Stream activity in your chat:** follows, subs, gifted subs, bits, Kicks, Power-ups, raids, tips, Super Chats, channel point rewards and TikTok gifts, shares and likes show up as their own lines in the chat overlay, with the platform's logo, in their own colour. It's on by default; to switch it off (or change its colour), open the chat overlay's settings → **Stream activity** → **Show stream activity in chat**. Needs Command Center running.
 - **Say each new song in chat** posts your "Now playing" line (reworded under **Song request replies**) a few seconds after a song starts, so skipping through songs doesn't flood chat. **Post it in** every platform you're streaming on, or just Twitch, Kick or YouTube. It only posts while you're live unless you tick **Also when I'm not live**. Kick and YouTube posts go through Streamer.bot; TikTok doesn't let apps post.
 
 **Platform logos in chat:** the Hyperwave Chat designer's **Platform marker** has **Round logo** (the default now), Name tag, Colored dot or Hidden. The logos are drawn at the size of the chat text, so they grow and shrink with it. If your OBS link was made before 0.9.0, pick **Round logo** and copy the link again.
@@ -1141,7 +1142,7 @@ Ideas for the next beta builds, roughly in order. Each one gets its own version 
 
 Made by **TaiiRepublic**: twitch.tv/taiirepublic · kick.com/taiirepublic. o7
 
-**Special thanks** to the streamers who helped beta test Hyperwave Command Center before its full launch: **RyanOmightyTV**, **sloth_gaming216**, **rezomonn** and **BoxofRabbitz**. They're on the dashboard's **About** page too. o7
+**Special thanks** to the streamers who've helped build Hyperwave Command Center by beta testing every update, sending their Console logs and telling me what they liked and what needed work: **RyanOmightyTV**, **sloth_gaming216**, **rezomonn**, **BoxofRabbitz**, **StudlySchaef**, **sarah_buugg92**, **ProfZaga** and **remekon_ttv**. They're on the dashboard's **About** page too. o7
 
 - Includes Hyperwave Station 2.0 and Hyperwave Sensors.
 - Fonts: **Chakra Petch** and **Inter**, SIL Open Font License 1.1 (see `licenses/`).
