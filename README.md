@@ -1,6 +1,6 @@
 # Hyperwave Command Center
 
-**Version 0.9.7.15-beta** · by TaiiRepublic · free for every streamer
+**Version 0.9.7.16-beta** · by TaiiRepublic · free for every streamer
 
 Hyperwave Command Center is a complete streamer suite in one small Windows app. It's built to replace StreamElements-style tools, but it's simpler, it runs on your own PC, and it works across **Twitch, Kick, YouTube and TikTok** at the same time.
 
