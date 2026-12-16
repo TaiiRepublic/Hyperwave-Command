@@ -1,6 +1,6 @@
 # Hyperwave Command Center
 
-**Version 0.9.7.17-beta** · by TaiiRepublic · free for every streamer
+**Version 0.9.8-beta** · by TaiiRepublic
 
 Hyperwave Command Center is a complete streamer suite in one small Windows app. It's built to replace StreamElements-style tools, but it's simpler, it runs on your own PC, and it works across **Twitch, Kick, YouTube and TikTok** at the same time.
 
@@ -14,7 +14,7 @@ Hyperwave Command Center is a complete streamer suite in one small Windows app. 
 | ◆ **Loyalty points** | Name them whatever you like (e.g. **-RUs-**) and viewers earn them on every platform |
 | ⛨ **Moderation** | Link, caps, symbol, word and length filters |
 | ◎ **Sensors** | Everything from Hyperwave Sensors: channel analytics, bot and spam flags with an options menu, lurkers and viewbot clusters, Deep scan, History, best times to stream, earnings on your own channels, and your phone as a remote |
-| ▦ **OBS & Stream Deck** | The Hyperwave Deck on your PC, phone or Elgato Stream Deck: scenes, clips, sounds, mute, category changes and chat |
+| ▦ **Hyperwave Deck** | Your stream's control panel on your PC, phone or Elgato Stream Deck: scenes, clips, sounds, mute, category changes and chat, with OBS or Meld Studio |
 | ♫ **Music** | Now Playing from Spotify, YouTube Music, Last.fm or any player, song requests and Remote DJ |
 | 💬 **Chat overlay** | Hyperwave Chat: every platform's chat in one overlay, with 20 animations |
 
@@ -30,7 +30,7 @@ Everything is set up in Command Center's own window, in the Hyperwave look (plat
 2. [Install and first launch](#2-install-and-first-launch)
 3. [Quick start: your first alert in OBS in 5 minutes](#3-quick-start-your-first-alert-in-obs-in-5-minutes)
 4. [The Command Center (home page)](#4-the-command-center-home-page)
-5. [Connections: Twitch, Kick, YouTube, TikTok, tips, OBS](#5-connections)
+5. [Connections: Twitch, Kick, YouTube, TikTok, tips, OBS or Meld Studio](#5-connections)
 6. [Alerts](#6-alerts)
 7. [Overlays and the Overlay Studio](#7-overlays-and-the-overlay-studio)
 8. [Widget reference](#8-widget-reference)
@@ -39,7 +39,7 @@ Everything is set up in Command Center's own window, in the Hyperwave look (plat
 11. [Loyalty points](#11-loyalty-points)
 12. [Moderation](#12-moderation)
 13. [Sensors: analytics and bot & spam review](#13-sensors)
-14. [OBS & Stream Deck, Music and Chat overlay (the Hyperwave Station tools)](#14-obs--stream-deck-music-and-chat-overlay)
+14. [Streaming app, Hyperwave Deck, Music and Chat overlay (the Hyperwave Station tools)](#14-streaming-app-hyperwave-deck-music-and-chat-overlay)
 15. [Coming from Hyperwave Station or Hyperwave Sensors](#15-coming-from-hyperwave-station-or-hyperwave-sensors)
 16. [Firing alerts from other apps](#16-firing-alerts-from-other-apps)
 17. [Where your settings live, and backups](#17-where-your-settings-live-and-backups)
@@ -59,13 +59,11 @@ HyperwaveCommand/
 ├── HyperwaveCommandUpdater.exe ← installs, updates or removes the app
 ├── README.md                 ← this guide
 ├── CHANGELOG.md              ← what changed in every version
-├── LICENSE.txt               ← free to use; the TaiiRepublic credit stays
+├── LICENSE.txt               ← how you may use it; the TaiiRepublic credit stays
 ├── docs/
 │   └── Music-Deck-DJ-Guide.md   ← full guide to the music, deck and DJ tools
 ├── web/
 │   └── about.json            ← edit to change the About page (your links, tip page)
-├── streamerbot/
-│   └── Hyperwave-Spotify.cs  ← optional Streamer.bot song-request action
 ├── branding/                 ← app icon (SVG, PNG, ICO)
 └── licenses/                 ← font and library licences
 ```
@@ -104,7 +102,7 @@ The same updater finds and updates any older version (it keeps your settings), a
 - **Start with Windows:** **Settings → Window and tray → Start with Windows**. It starts quietly in the tray.
 - Starting Command Center when it's already running brings its window to the front.
 - Sign-ins and links to other sites (Twitch, Kick, Google, the Deck, the overlay designers) open in your normal browser.
-- **Console** (bottom of the menu) shows what Command Center is doing. It's also saved to `hyperwave-command.log` next to your settings (the last run's log is `hyperwave-command.old.log`).
+- **Console** (bottom of the menu) shows what Command Center is doing. It's also saved to `hyperwave-command.log` next to your settings (the last run's log is `hyperwave-command.old.log`). Every stream gets its own log in the `logs` folder, named with the date and time you went live: **Console → Saved logs** shows your last 6 streams to view or download, and **📂 Open logs folder** has the rest. Logs are kept for 6 months, with your keys and passwords taken out, so they're safe to send to someone helping you.
 - **No window, only a browser tab?** The window needs the Microsoft Edge WebView2 runtime, which comes with Windows 11 and up-to-date Windows 10. Without it, the dashboard opens in your browser and everything else works the same. To get the window, install the free **Evergreen Bootstrapper** from https://developer.microsoft.com/microsoft-edge/webview2/ and start Command Center again.
 
 ---
@@ -127,10 +125,10 @@ Adding the overlay yourself instead: **Overlays & widgets → Your OBS links**, 
 
 ## 4. The Command Center (home page)
 
-This is the page to keep open while you stream. On a wide screen it shows three columns: OBS on the left, chat in the middle, and activity and channel points on the right. On a smaller window the columns stack.
+This is the page to keep open while you stream. On a wide screen it shows three columns: your streaming app (scenes and preview) on the left, chat in the middle, and activity and channel points on the right. On a smaller window the columns stack.
 
 **Along the top**
-- **Status tiles** show Twitch, Kick, YouTube, TikTok, OBS and Streamer.bot. Green means connected, amber means partly working, red means a problem, and grey means not set up. Click a tile to go to its setup.
+- **Status tiles** show Twitch, Kick, YouTube, TikTok, your streaming app (OBS or Meld Studio) and Streamer.bot. Green means connected, amber means partly working, red means a problem, and grey means not set up. Click a tile to go to its setup.
 - **Session counters** count followers, subs, gifted subs, bits and Kicks, tips (including Super Chats), raids, TikTok diamonds and likes. A new session starts:
   - when you go live on Twitch,
   - when Command starts after 8 quiet hours,
@@ -143,17 +141,20 @@ This is the page to keep open while you stream. On a wide screen it shows three 
 - Under the picture: stream time, bitrate (kbps), dropped frames, OBS's frame rate and CPU use, and the recording timer. Dropped frames over 1% turn red.
 - **● Go live** / **■ End stream** (both ask first), **● Record** / **■ Stop recording**, **Save replay** (when the OBS Replay Buffer is on) and **Clip**.
 
-**Scenes** shows every scene in your OBS, in the same order as the OBS Scenes dock. Click one to switch to it. The live scene has a red outline. Tick **Thumbnails** to see a small picture of each scene (refreshed every 15 seconds).
+**Scenes** shows every scene in OBS or Meld Studio, in the same order as there. Click one to switch to it. The live scene has a red outline. Tick **Thumbnails** to see a small picture of each scene (refreshed every 15 seconds).
 
-**Audio** shows your OBS audio sources. Click one to mute or unmute it. 🔇 with a red edge means muted.
+**Audio** shows your OBS audio sources or Meld Studio tracks. Click one to mute or unmute it. 🔇 with a red edge means muted.
 
-**Chat** puts Twitch, Kick, YouTube and TikTok chat in one list, with each platform's tag.
+**Chat** puts Twitch, Kick, YouTube and TikTok chat in one list, with each platform's tag and each person's real badges (Twitch: your channel's own sub, bits and founder badges; Kick: your own sub badges by months; YouTube: your member badges).
 - Twitch and Kick emotes show as pictures, and so do **7TV**, **BTTV** and **FFZ** emotes for your Twitch channel.
 - Type in the box and press **Enter** or **Send**. **All** sends to every chat Command can post in; pick **Twitch**, **Kick** or **YouTube** to send to one. TikTok doesn't let apps post in LIVE chat, so it's read only.
 - **☺** opens the emote picker: your Twitch channel emotes, Twitch global, Kick, 7TV, BTTV and FFZ, with a search box. Click an emote to add it to your message.
 - Hover a Twitch or Kick message for **Delete**, **10m** (time out for 10 minutes) and **Ban** (asks first). This needs the Twitch or Kick sign-in.
+- **Viewers right now** sit just under the Chat title: one chip per platform you've connected (**TW**, **KK**, **YT**, **TT**) with how many are watching, and a 👁 total when you're live on more than one. A platform you're not live on is dimmed. It updates by itself (Twitch and Kick are asked at most once a minute).
+- **🧹 Clear** empties the chat list. It only tidies what you see: nothing is deleted, the chat on stream isn't touched, and new messages show as normal. It stays cleared if you reopen the page.
 
 **Activity** lists every event from every platform, newest first. **↻** replays that alert. Replays aren't counted twice.
+- **🧹 Clear** (on the Activity tab) empties the activity list on its own, the same way. Replays and your session counters stay.
 
 **Watching** (the third tab) shows how many people are watching each of your channels right now, and who:
 - **Twitch:** the viewer count and everyone signed in and in your chat, with how long they've been there and whether they're chatting or lurking. Twitch never names people watching while logged out, so it says "and N watching logged out".
@@ -168,6 +169,26 @@ This is the page to keep open while you stream. On a wide screen it shows three 
 - **Redeemed this session** lists every redemption from any platform.
 - After updating from 0.3.0-beta, Twitch and Kick each need **one fresh sign-in** to allow channel points (the tab shows a **Sign in again** link).
 
+### 🎬 End credits
+
+Add the **End credits** widget to your ending or raid scene (in the overlay studio: **+ Add → End credits**, or start from the **Ending / credits** layout). It rolls everyone who supported this stream, on every platform.
+
+- **Who to thank:** tick the kinds you want (raiders, subs, gifted subs, bits, Power-ups, tips, Super Chats, TikTok gifts, followers…). **Show amounts** adds "24 raiders", "5 subs", "500 bits".
+- **Special thanks:** one name or line each, for your mods, friends or the crew. **Line under the title** can use `{target}`, the channel you're raiding.
+- **Leave out bots** (on by default) keeps Nightbot, StreamElements, your own chatbot account and other chat bots out. **Leave out these names:** one name per line for anyone else who shouldn't show.
+- **Start rolling:** *As soon as the overlay shows* (and again each time OBS shows that scene), or *Only when it's rolled*.
+- **At the end:** start again, stop on the last line, or roll off and disappear.
+- **To roll them:** **Roll the credits** on the Overlays page, a deck button (**Roll the end credits**), a chat command action, or tick **Roll the End credits when a raid starts** under **Raid out ⚙**.
+
+### 🚀 Raid out (Twitch)
+
+The **Raid out** card on the Command Center page lists who's live right now: your ★ favorites first (click ☆ to add one), then channels it recommends, then everyone else you follow who's live. Click a channel and **Raid** to start the raid on Twitch.
+
+- **Twitch counts down before every raid, and only Twitch can skip it.** Apps can start a raid or cancel it, but can't send it early. While it counts down the card shows the time left, **Raid now on Twitch ↗**, **Cancel raid** and **Open their channel**. To go right away: click **Raid now on Twitch ↗**, then **Raid Now** on the purple raid bar at the top of your Twitch chat. Leave it and the raid goes by itself when the countdown ends.
+- **⚙** on the card: pick a scene to switch to when a raid starts, or **Don't switch**.
+- **Raid out message:** on **Chatbot → Thank-you messages**, tick **Say this when a raid starts** and write the message. `{target}` is the channel you raid. Off until you tick it.
+- If the card says Twitch needs another permission, go to **Connections → Twitch** and click **Sign in again** once.
+
 ### Chat and activity as OBS docks
 
 Click **⧉ Pop out** on the **Chat** box or next to the **Activity** tab. You get a link to put that box in OBS as a dock, or **Open in a browser window** to put it on another screen.
@@ -181,20 +202,43 @@ Click **⧉ Pop out** on the **Chat** box or next to the **Activity** tab. You g
 - The **activity dock** shows events as they come in, with a **Points** tab for channel point redemptions and a **Watching** tab (who's watching), plus **Pause** and **Skip** for alerts.
 - **A−** and **A+** change the text size in each dock. The light in the corner is green while Command Center is running.
 
-**Your OBS links**, **Restart countdowns** and **Roll the credits** are on **Overlays & widgets** (section 7). Test alerts at the bottom of the **Alerts** page (**Test any alert**).
+**Your overlay links**, **Restart countdowns** and **Roll the credits** are on **Overlays & widgets** (section 7). Test alerts at the bottom of the **Alerts** page (**Test any alert**).
 
 ---
+
+### 📝 Notes
+
+**Notes** (right under Command Center in the menu) keeps three things in one place while you're live:
+
+- **Talking points:** type what you want to talk about and press **Enter**. Tick each one off once you've covered it: it stays on the list, crossed out, so you can see what's done. Drag the **⋮⋮** to move one, click the words to change them, **✕** removes one. **＋ New list** starts another list (one for tonight, one for the giveaway…), and **List name** renames the one you're on. **Untick all** gets a list ready for the next stream; **Remove ticked** clears what you've covered. Your lists stay between streams.
+- **Support this stream:** every follow, sub, gift sub, bits, raid, Power-up, tip, Super Chat and TikTok gift this stream (channel point redeems and shares too, if you switch them on), newest at the top, with a total line like the End credits count it. The switches at the top pick what shows.
+- **Chatting this stream:** everyone who has chatted since you went live, newest at the top, with what they said first. **NEW** means it's their first time chatting on your channel (the **New** switch shows only them). Chat bots and you are left out.
+- **On stream:** add the **📝 Talking points** widget to an overlay and your list shows on stream. Tick one off here and it's crossed off there too.
+- **Checked in this stream:** everyone who used **Fleet Check-in** (Chatbot → Games), with their streak. If your daily check-in runs in another bot or its own reward, put the reward's name or the command under **Check-in settings** and those count too. Each person counts once per stream.
+
+The support, chatter and check-in lists start fresh by themselves when you go live (or click **Start the lists fresh**). Everything is saved in `command-data`, so a restart in the middle of a stream keeps it, and it's in your backups.
 
 ## 5. Connections
 
 All of this is on **Dashboard → Connections**, with the same steps shown on the page. Everything saves by itself: change something and **Saved ✓** shows at the top. Ports, addresses, Kick IDs and Streamer.bot only show after you tick **Show advanced** (top of the page, or **Settings**).
 
-Everything Command Center, Sensors and your music connect to is on this one page, in groups: **Streaming platforms**, **Tips**, **Stream tools** (OBS, Streamer.bot), **Music** and **Sensors**.
+Everything Command Center, Sensors and your music connect to is on this one page, in groups: **Streaming platforms**, **Tips**, **Stream tools** (OBS or Meld Studio, Streamer.bot), **Music** and **Sensors**.
 
 - **Each box opens and closes.** Click its title bar. A box that's connected closes by itself and shows a **green light**. **Red** means it isn't connected or isn't set up yet, and **amber** means it's partly working. Command remembers which boxes you opened or closed.
 - **The row of lights at the top** shows every connection at a glance. Click one to jump to its box.
 - **Expand all / Collapse all** is at the top. On a new install only Twitch and OBS are open.
 - The lights update every few seconds, so a sign-in you finish in your browser turns green on its own.
+
+### 🧩 Docks: your tools inside Command Center
+
+The reverse of the OBS docks above: the **Docks** block at the bottom of the **Command Center** page puts *other* pages inside Command Center. Add a name and a link, and that page gets its own tab — a community HUB, a soundboard, notes, a timer.
+
+1. On the **Command Center** page, scroll to **🧩 Docks** → **+ Add a dock**.
+2. **Name on the tab:** whatever you like, e.g. `My HUB`.
+3. **Link to the page:** the page's address, starting with `http://` or `https://`.
+4. Click **Save**. The page opens right there; use **↻ Reload**, **⧉ Open in window**, **✎ Edit** or **✕ Remove** above it.
+
+A few sites don't allow being shown inside another app. Those stay blank in a dock — click **⧉ Open in window** for them instead. You can have up to 12 docks.
 
 ### Twitch: chat, alerts, chatbot, mod tools
 
@@ -218,7 +262,7 @@ Click **Create**. Then click **Manage**, copy the **Client ID**, paste it into *
 3. Click **Authorize**.
 
 The page updates by itself. One sign-in covers alerts, chatbot replies, clips, category changes and mod tools. It asks for these Twitch permissions:
-`clips:edit` `user:write:chat` `channel:manage:broadcast` `moderator:read:followers` `channel:read:subscriptions` `bits:read` `channel:manage:redemptions` `moderator:manage:banned_users` `moderator:manage:chat_messages` `moderator:read:chatters` `moderator:manage:warnings` `user:manage:blocked_users` `user:read:moderated_channels` `channel:read:redemptions` `channel:manage:raids` `user:read:follows`
+`clips:edit` `user:write:chat` `channel:manage:broadcast` `moderator:read:followers` `channel:read:subscriptions` `bits:read` `channel:manage:redemptions` `moderator:manage:banned_users` `moderator:manage:chat_messages` `moderator:read:chatters` `moderator:manage:warnings` `user:manage:blocked_users` `user:read:moderated_channels` `channel:read:redemptions`
 
 The last five are for Sensors (viewer lists, warnings, blocks, the channels you mod, and channel point redeems). **Signed in before 0.6.1-beta?** Click **Sign in again** once to add them.
 
@@ -365,12 +409,13 @@ Kick replies use your Kick sign-in if you have one, otherwise Streamer.bot. YouT
   - **▶ Preview** plays it in the box, with its sound and motion. Click the box to stop it.
   - **Send a test** saves your changes and plays exactly this alert on stream straight away. Under the button it says what happened: **Playing now**, in line behind an alert that's showing, or what to fix (no overlay open, or your streaming app didn't get it). Tests always play, even when the alert is switched off or alerts are paused.
   - **■ Stop test alerts** takes every test alert off your stream (and any waiting), and stops its sound. Real alerts aren't touched. It's also on **Test any alert**, the first-run setup and the overlay studio.
+  - **↶ Earlier versions** goes back to how this alert type was before you changed it: pick a time and click **Go back to this**. Hyperwave keeps a version from before each editing session (the last 40, for 60 days), and what you had is kept as a version too.
   - **On screen for** is how long the whole alert stays up.
-  - **Browser source:** the alerts link with a **Copy** button. In OBS: **Sources → + → Browser**, paste it, Width 1920, Height 1080. In Meld Studio: add a **Browser** layer with the link.
+  - **Browser source:** the alerts link with a **Copy** button. In OBS: **Sources → + → Browser**, paste it, Width 1920, Height 1080. In Meld Studio: add a **Browser** layer with the link, select it and under **Audio** switch on **Add an audio track for the source**, then in the Audio Mixer click **EDIT** on its track and switch on **Global Audio Track** so alert sounds and Read it out loud play in every scene.
 - **Right: everything for the alert you picked,** in sections that open and close: **When it plays**, **Words**, **Panel or picture**, **Sound**, **🗣 Read it out loud**, **Motion and timing**, **Copy or delete**, **For every alert** and **Test any alert**.
 - **🗑** on each alert in the list (and beside its name) deletes it, after asking once.
 
-**🗣 Read it out loud (TTS):** pick what it reads (the viewer's message, the alert's words, or both), the voice, speed, volume and the most it reads, then **▶ Hear it**. It plays right after the alert's sound and the alert stays up until it's done. It uses the voices in Windows (add more in Windows **Settings → Time & language → Speech**). Links are read as "a link", and messages with your hidden words aren't read.
+**🗣 Read it out loud (TTS):** pick what it reads (the viewer's message, the alert's words, or both), the voice, speed, volume and the most it reads, then **▶ Hear it**. It plays right after the alert's sound and the alert stays up until it's done. It uses the voices in Windows (add more in Windows **Settings → Time & language → Speech**), and **🧩 Voice packs**: click **Download** for the voice engine once, then any voice you like, and it shows in the Voice list. Voice packs run on your PC. Links are read as "a link", and messages with your hidden words aren't read.
 
 **🎯 Goal reached:** a Goal bar can play this alert when it's reached (tick **Also play the Goal reached alert** on the Goal bar). Under **When it plays**, pick one goal for an alert just for it, or leave it empty for every goal.
 
@@ -382,6 +427,7 @@ Everything saves by itself, and every overlay updates at once with no refresh ne
 | Subscription | Twitch (incl. resubs), Kick, YouTube (new member), TikTok |
 | Gift subs | Twitch, Kick, YouTube (gifted memberships) |
 | Bits / Kicks | Twitch bits, Kick Kicks |
+| Bits Power-ups | Twitch Power-ups paid with bits: Gigantify an Emote, Message Effects, On-Screen Celebration (off until you turn it on) |
 | Raid / host | Twitch raids, Kick hosts |
 | Tip | StreamElements, Streamlabs, Ko-fi, Tipeee, Fourthwall, your own links |
 | Super Chat | YouTube Super Chats and Super Stickers |
@@ -404,13 +450,15 @@ Everything saves by itself, and every overlay updates at once with no refresh ne
   - **On stream**: the words on the alert (use `{name}` for their name, like `All hail {name}!`)
   - **In chat**: what the chatbot says (leave it empty to say the same as the alert)
   - their **sound**: a built-in one, one of your sounds, or **⬆ Upload a sound…**. For **Chat only** people the sound still plays on stream, with nothing shown (pick **No sound** for silence).
+    Left on **The greeting sound (Sound section)**, they get the sound picked in the **Sound** section (their own, like the rest of their look).
+  - **their picture or video**: one of your pictures or videos, or **⬆ Upload a picture or video…**. It shows in the greeting's picture spot instead of the shared one (a WebM video keeps its see-through background). For a video, **Play the video's own sound** keeps their greeting up until the video ends.
 
   The first time they chat in each stream, they're greeted the way you picked. Add more than one greeting for the same person and one is picked at random each time they show up. **Test their greeting** does the real thing: it plays their alert or sound in OBS and posts their line in your real chat, then says whether each part worked (and why not, if it didn't). **✓ Greeted this stream** shows who has been greeted, and **Greet again** lets them be greeted once more. **▶** plays their sound, and the switch turns a greeting off without deleting it. People on the list get their greeting instead of the First chatter alert. The chat message goes to the platform they chatted on (TikTok doesn't let apps post in chat, so TikTok viewers only get the alert).
 - Both look like any other alert: set the panel, words, spot on your stream and sound on the right. Each special greeting has its own look: pick the person on the left, and what you change (picture or video, words, time on screen, sound) is just for them. **Use this look for every greeting** gives everyone the picked person's look. A new stream starts when you go live on Twitch, when you click **New session** on the Command Center page, or after 8 quiet hours.
 
 ### Make an alert in four steps
 
-1. **Pick a panel** in **Panel or picture**: a ready-made one (**Fleet console**, **Neon frame**, **Hyperspace**, **Glass card**, **Slim banner**, **Fleet emblem**), the **viewer's profile picture**, **No panel**, or **+ Add your own** (PNG, JPG, GIF, WebP, WebM or MP4). You can also drag a file straight onto the page. The ready-made panels use the alert's own colour. The **🗑** on one of your own files deletes it for good (and takes it off any alert that used it).
+1. **Pick a panel** in **Panel or picture**: a ready-made one (**Fleet console**, **Neon frame**, **Hyperspace**, **Glass card**, **Slim banner**, **Fleet emblem**, **Cyberpunk**, **Comic panel**, **Gold frame**, **Terminal window**, **Hologram**, **Ribbon banner**, **Pixel window**, **Torn paper**, **Lower-third tag**, **Glow pill**, **Shield crest**, **Starburst**), the **viewer's profile picture**, **No panel**, or **+ Add your own** (PNG, JPG, GIF, WebP, WebM or MP4). You can also drag a file straight onto the page. The ready-made panels use the alert's own colour. The **🗑** on one of your own files deletes it for good (and takes it off any alert that used it).
 2. **Type what it says** in **Words**, like `{name} just enlisted`. Click a fill-in to add it where your cursor is. Press Enter for a second line.
 3. **Drag them where you want them** on your stream:
    - Drag the **panel** (orange box) to move it. It snaps to the middle when you get close.
@@ -418,7 +466,7 @@ Everything saves by itself, and every overlay updates at once with no refresh ne
    - **Hold Alt and drag an edge** of the panel to cut that side off, like cropping a source in OBS. **Undo crop** in the Panel box puts it back.
    - **🔒 Words locked to the panel** (the default): the panel's 8 points resize the panel and its words together, so the words always stay inside it. Click it to unlock, and the words get their own points to move and size them on their own.
    - **Move it to** puts the whole alert in a corner, an edge or the middle in one click.
-   - **Show my stream behind it** puts a picture of what OBS is showing behind the box, so you can see what the alert will cover (OBS must be connected).
+   - **Show my stream behind it** puts a picture of your stream behind the box, so you can see what the alert will cover. With OBS it asks OBS for one. With Meld Studio it takes one from Meld's **Virtual Camera** (turn it on in Meld). Without either, pick a screenshot of your stream and it's kept for next time.
    - Click a box and use the arrow keys to nudge it (Shift moves it further).
 4. **Pick a sound** in **🔊 Sound**. It saves by itself.
 
@@ -461,7 +509,7 @@ Everything saves by itself, and every overlay updates at once with no refresh ne
 - **🔊 Sound**: built-in sounds or your own, **Volume**, and **Start the sound after** (0–5 s) to line it up with your animation. Pick more than one and one plays at random.
 - **⚡ When it plays:** see *More than one alert for a type* below.
 
-**Give every alert a look** (in **For every alert**) gives every alert one of the ready-made styles in one click: panel, spot, text style and motion. Words and sounds stay as they are. **Copy this look to every alert** copies the alert you're on (panel, spot, text style and motion) to all the others.
+**Give every alert a look** (in **For every alert**) gives every alert one of 20 ready-made styles in one click (Fleet console, Neon, Hyperspace, Cyberpunk, Comic book, Gold trophy, Hacker terminal, Hologram, Retro arcade, Torn paper note, Starburst, Teleporter and more): panel, spot, text style and motion. Words and sounds stay as they are. **Copy this look to every alert** copies the alert you're on (panel, spot, text style and motion) to all the others.
 
 Alerts you made before 0.7.1 carry over by themselves: your panel or picture, words, font, colours, motion and sounds come along, placed near the top in the middle. Drag them where you want them.
 
@@ -496,19 +544,12 @@ Every type can have as many alerts as you like, each with its own look, words, s
 
 **Dashboard → Overlays & widgets.** Each overlay is **one Browser source** in OBS. Copy its link and add it the same way as in the quick start.
 
+**Open Command Center first.** Start Command Center **before** OBS or Meld Studio, or turn on **Start with Windows** (Settings) so it's always ready first. If OBS or Meld opens first, an overlay can stay blank. To fix it: in OBS, right-click the source → **Properties** → **Refresh cache of current page**; in Meld, remove the Browser layer and add it again.
+
 Under the overlays and the widget library:
 - **Test any alert** (bottom of the Alerts page) sends a pretend event to every overlay. You can pick the platform and amount. Tests are never counted in stats or credits, and the page says whether OBS showed it.
-- **Your OBS links** has the links for your first overlays and for **Alerts only**, ready to copy.
-- **On-screen controls:** **Restart countdowns** resets every Countdown widget, and **Roll the credits** rolls every End credits widget from the top with this stream's latest supporters. A deck button or a chat command (action **Roll the end credits**) does the same.
-
-### 🚀 Raid out (Twitch)
-
-The **Raid out** card on the Command Center page starts a raid without leaving Hyperwave. Type the channel (or pick one of the live channels you follow under the box) and click **Raid**.
-
-- **Twitch counts down before every raid, and only Twitch can skip it.** Apps can start a raid or cancel it, but can't send it early. While it counts down the card shows the time left, **Raid now on Twitch ↗**, **Cancel raid** and **Open their channel**. To go right away: click **Raid now on Twitch ↗**, then **Raid Now** on the purple raid bar at the top of your Twitch chat. Leave it and the raid goes by itself when the countdown ends.
-- **⚙** on the card: a chat message to post when the raid starts (`{target}` is the channel you raid, empty = nothing), an OBS scene to switch to (or **Don't switch**), and **Roll the End credits when a raid starts**.
-- If the card says Twitch needs another permission, go to **Connections → Twitch** and click **Sign in again** once.
-
+- **Your overlay links** has the links for your first overlays and for **Alerts only**, ready to copy.
+- **On-screen controls:** **Restart countdowns** resets every Countdown widget, and **Roll the credits** restarts every End credits widget.
 
 Two overlays come ready made: **Main HUD** and **Be Right Back**. **+ New overlay** offers these templates:
 - **Blank**
@@ -519,6 +560,8 @@ Two overlays come ready made: **Main HUD** and **Be Right Back**. **+ New overla
 - **Ending / credits**
 
 **Overlay Studio** opens when you click **Edit in studio**.
+
+**↶ Earlier versions** (next to **Undo** in the studio) lists how this overlay was before each time you changed it, with how many settings are different from now. Pick one and click **Go back to this**. What you had is kept as a version too, so you can undo that as well. Hyperwave keeps the last 40 for 60 days, and a deleted overlay keeps its history.
 
 | Do this | How |
 |---|---|
@@ -533,13 +576,13 @@ Two overlays come ready made: **Main HUD** and **Be Right Back**. **+ New overla
 | Undo | **Ctrl+Z** or **↶ Undo** (40 steps) |
 | Show / hide, lock, reorder | the buttons on each layer (left) |
 | Change settings | the panel on the right |
-| One widget as its own OBS source | **Own link** (size the source to the widget) |
+| One widget as its own overlay | **Own link** (size the source to the widget) |
 | Canvas size | 1920×1080, 1280×720, 2560×1440 or **1080×1920 vertical** for TikTok |
 | See it with fake data | **Sample data** (untick to see real and test events) |
 | Preview background | Checker, Game scene, Dark or Green |
 | Save | saves by itself; **Ctrl+S** or **Save** to save now |
 
-Saving updates OBS at once. Changes appear on stream while you work, so tweak positions while you're off-air.
+Saving updates your stream at once. Changes appear on stream while you work, so tweak positions while you're off-air.
 
 ---
 
@@ -553,19 +596,34 @@ Saving updates OBS at once. Changes appear on stream while you work, so tweak po
    - **A sound** that plays on stream when the wheel lands on it (built-in, one of yours, or **⬆ Upload a sound…**). **▶** lets you hear it.
    - **How the wheel looks:** **Slice size shows the chance**, or **same-size slices** where likelier results get more slices, side by side or spread around the wheel. The chances are the same either way; with same-size slices nobody can see which results are rare. The preview beside it shows your wheel.
 3. **When it lands:** say the result in chat (`{user}` `{why}` `{result}`), how long it spins (two numbers, like 10 to 20, = a random time between them each spin) and how long the result stays on screen.
-4. **Show it on stream:** **Make the Chaos wheel overlay** → **Copy OBS link** → add it in OBS as a Browser source (1920 × 1080, tick **Control audio via OBS**). It stays hidden and pops up only to spin. Style it in the studio like the giveaway wheel (Game show lights, Neon, Glossy 3D…).
+4. **Show it on stream:** **Make the Chaos wheel overlay** → **Copy overlay link** → add it in OBS as a Browser source (1920 × 1080, tick **Control audio via OBS**). It stays hidden and pops up only to spin. Style it in the studio like the giveaway wheel (Game show lights, Neon, Glossy 3D…).
 
 The **Console** has **Test spin** (spins on stream, no chat message), **Spin for real** and **Clear waiting spins**. A Hyperwave Deck button can spin it too (step **Spin the Chaos wheel**). Test alerts from the Alerts page never set it off.
 
 The **History** box under the Console lists every spin: the time, who set it off, why and where it landed, with **Up next** showing spins still waiting. A spin stopped with **Stop now** shows crossed out, test spins say **TEST**. The last 300 spins are kept after a restart; **Clear** empties it.
 
+### 💡 Room lights (Govee)
+
+Your Govee lights react to the stream: a colour flash for a sub, a rainbow for gifted subs, a pulse for bits, a `!party` chat command… Each effect runs for its seconds, then the lights go back to how they were.
+
+1. **Turn on LAN Control, on your phone:** open the **Govee Home** app on your phone → tap the light → tap the **⚙ gear** (top right) → find the switch called **LAN Control** and turn it **on**. Do this for each light. Your PC and the lights need to be on the same Wi-Fi / router.
+2. On **Room lights**, turn on the switch at the top right and click **Find my lights**. Name them, untick **Use it** for any you want left alone, and click **Test** to flash one white.
+3. **What the lights do:** starter effects are ready (follow, sub, gifted subs, bits, raid, tip). Switch on the ones you want, pick a colour, the effect (**Solid colour**, **Flash**, **Pulse**, **Rainbow**), brightness, seconds and which lights. **+ Add an effect** for more: any alert kind with an **at least** amount, a Channel points reward, a **Chaos wheel result** (words in the result), a **Chat command** like `!party` (with a wait before it works again), **Going live**, **Stream ended**, or **Deck button only**.
+4. Click ▶ on any effect to try it.
+
+- When several fit (500 bits and 1,000 bits), the biggest one that fits wins. Back-to-back events: the newest takes over, and the lights still go back to how they were before the first one.
+- **Hyperwave Deck:** step **Room lights** runs an effect, or **Put lights back to normal**.
+- **Govee online (optional):** for lights without LAN Control. Govee Home app → Profile → ⚙ → **Apply for API Key**; paste the key Govee emails you. Those lights change through Govee's online service, so they only do solid colours, and Govee limits how often they can change.
+- If **Find my lights** says another program is already talking to your Govee lights (Home Assistant, Lumia, govee2mqtt), only one program on a PC can do that at a time. Close the other one, or use the online key.
+- **Share your setup** includes your light effects, but never your lights or your Govee key.
+
 ## 8. Widget reference
 
 | Widget | What it does | Main settings |
 |---|---|---|
-| ⚡ Alert box | Plays your alerts where you placed them on the Alerts page. In the studio its frame sits over them: drag it to move them all, drag a corner to resize them all together | Which alerts |
-| 💬 Chat | Twitch + Kick + YouTube + TikTok chat with emotes | Style (Fleet console, Bubbles, Text with shadow, Plain), platforms, font, size, colour, most messages, hide after, **platform** (round logo, short tag or hidden; the logos grow with the text size), badges, profile pictures, hide `!commands`, hide bot names, newest at the top |
-| 🎯 Goal bar | Progress toward a goal | **Style** (Bar, Slim line, Blocks, Ring), title, what it counts, **Keep counting across streams** (with **Start this goal over**), start from, target, manual value, bar colours, height, percent, auto-raise the target when reached, and when it's reached: **say it in chat** (`{title}` `{target}` `{current}`, optionally as a highlighted Twitch announcement) and **play the Goal reached alert** |
+| ⚡ Alert box | Plays your alerts, each exactly where you placed it on the Alerts page (the box itself can sit anywhere) | Which alerts |
+| 💬 Chat | Twitch + Kick + YouTube + TikTok chat with emotes and real badges | **Look**: Simple, or any design you saved in the Chat overlay designer (all its animations, bubbles, rain and scroll modes). Simple has: style (Fleet console, Bubbles, Text with shadow, Plain), platforms, font, size, colour, most messages, hide after, **platform** (round logo, short tag or hidden; the logos grow with the text size), badges (pictures, or words: HOST / MOD / VIP / SUB), profile pictures, hide `!commands`, hide bot names, newest at the top |
+| 🎯 Goal bar | Progress toward a goal | **Style** (Bar, Slim line, Blocks, Ring), title, what it counts, **only from these platforms** (e.g. a Twitch-only sub goal), **Keep counting across streams** (with **Start this goal over**), start from, target, manual value, bar colours, height, percent, auto-raise the target when reached, and when it's reached: **say it in chat** (`{title}` `{target}` `{current}`, optionally as a highlighted Twitch announcement) and **play the Goal reached alert** |
 | 📜 Recent events | Latest follows, subs, tips… | Which events, how many, **style** (Fleet console, Cards, Pills, Neon, Plain), profile pictures, font |
 | 🏷 Latest / top supporter | One supporter with their value: latest bits (`500 bits`), latest sub (`Tier 1 · 6 months`), latest raid (`42 raiders`), latest tip (`$10`), top gifter… | Event, latest or top, **layout** (One line, Card, Badge), label, profile picture (circle, rounded, hexagon), show the value, colours |
 | 🏅 Latest supporters | Several at once: latest follower, sub, bits, raid, tip… side by side, stacked or in a grid | Which ones, latest or top, arrange, each as Card / One line / Badge, labels, profile pictures, values, hide empty ones |
@@ -575,16 +633,18 @@ The **History** box under the Console lists every spin: the time, who set it off
 | 🎁 Giveaway countdown | Time left to enter a giveaway, how to enter, how many entered | **Style**, title, how-to-enter line, newest names, text when it closes, font, colours |
 | 🌀 Chaos wheel | Pops up and spins when a viewer reaches one of your amounts, lands on one of your results | Same styles as the giveaway wheel, title, result banner, sounds, confetti |
 | 🎡 Giveaway wheel | Prize wheel of everyone who entered; spins and lands on the winner | **Style** (Classic, Game show lights, Neon, Flat, Glossy 3D, Fleet console), **pointer** (Triangle, Arrow, Needle, Gem), colours (Fleet, Neon, TaiiRepublic, Steel, Rainbow), when it shows, title, winner banner, tick and win sounds, confetti |
+| 📝 Talking points | Your talking points from the **Notes** page, live: tick one off in Notes and it's crossed off on stream within a second | Which list, title, ticked ones crossed out / faded / hidden, tick box / dot / number, most shown, font, colours |
 | 🔤 Text | Any words | Text, font, size, colour, glow, outline, weight, align, CAPITALS, animation |
 | 🖼 Picture / video | Logo, frame, GIF or transparent WebM | File or link, fit, opacity, rounded corners, slow spin |
 | 🎵 Now playing | The song playing, with art and progress | Font, colours, "requested by", hide when idle |
 | 🎉 Emote wall | Emotes from chat float, rain or pop | Emote size, most at once, seconds, motion |
-| 🎬 End credits | Rolls everyone who raided, subbed, gifted, cheered, used Power-ups, tipped and followed this stream, plus top chatters and your own special thanks. Chat bots (and any names you list) are left out. Built fresh every time it rolls and every time OBS shows its scene | Title, line under it, who to thank, amounts, leave out bots, leave out these names, special thanks, last line, columns, font, colours, background, speed, start rolling (when shown / only when rolled), at the end (start again / stop on the last line / disappear) |
-| 📰 Ticker | A line of your text, recent events, and the **latest values** (latest bits, sub, raid, tip… with their amounts) or the **top this stream** | What it shows (tick any mix), which ones, show values, **motion** (Scroll, Slide up one at a time, Fade, Typewriter), speed or seconds on each, colours |
+| 🎬 End credits | Rolls raiders, subs, gifters, cheers, tips, TikTok gifts, followers and top chatters | Title, font, speed, chatters, leave out bots / names, loop |
+| 📰 Ticker | A line of your text, recent events, and the **latest values** (latest bits, sub, raid, tip… with their amounts) or the **top this stream** | What it shows (tick any mix), which ones, show values, **motion** (Scroll, Slide up one at a time, Fade, Typewriter), speed or seconds on each, colours. Tick **Goals** to scroll your Goal bars too ("🎯 Sub goal: 18 / 25 (72%)"). |
+| 🖼️ Slideshow | Slides one after another with the **Transition** you pick (fade, swipes, push, zoom, flip, cube, blur, wipe, circle or diamond reveal, blinds, spin, glitch, or a different one each time). Each slide is a picture (GIF or short video too), or words / a goal / the latest or top supporter / recent events, or a picture with any of those on it. **+ Add slide** or **Upload pictures (a slide each)**, then ↑ ↓ to order them. |
 | 🕑 Clock | Your local time | **Style** (Digital, LCD, Analog hands, Time with the date, Flip clock), 12/24 h, seconds |
 | 🌐 Web page | Any page inside your overlay | Address (e.g. your Hyperwave Chat design link) |
 
-**Timer styles** (Countdown, Chat timer, Giveaway countdown): Big numbers, Numbers + draining bar, Ring beside the numbers, Numbers inside a ring, Flip clock, Digital (LCD), Minutes and seconds boxes, Numbers + blocks, One small line.
+**Timer styles** (Countdown, Chat timer, Giveaway countdown): Big numbers, Numbers + draining bar, Ring beside the numbers, Numbers inside a ring, Flip clock, Digital (LCD), Minutes and seconds boxes, Numbers + blocks, One small line, Neon glow, Outlined numbers, Two-colour numbers, Glitch, Pixel arcade, Glowing tubes (nixie), Stadium scoreboard, Numbers in a capsule, Numbers with units (5m 30s), In words, Numbers inside a pie that empties, Ring of dots, Hourglass, Battery draining, Numbers + thin line.
 
 **Looks (a frame around a widget):** most text widgets (supporters, counters, timers, clock, text, goal, recent events, now playing, ticker) have a **Look** at the bottom of their settings: None, Dark panel, Glass, Fleet console, Neon frame, Hologram, Pill, Outline, Solid banner, Terminal, Sticker or Underline, with your own **Frame colour** and **Space inside the frame**.
 
@@ -647,6 +707,24 @@ Reply fill-ins:
 
 **Thank-you messages** are posted when something happens, on that platform. Tips from tip sites are thanked on every platform. Fill-ins: `{user}` `{amount}` `{money}` `{months}` `{tier}` `{item}` `{message}`.
 
+**Viewer info commands** (Chatbot → **Built-in commands**, tick the ones you want):
+
+| Command | What it says |
+|---|---|
+| `!followage` · `!followage @name` | how long someone has followed you on Twitch |
+| `!accountage` · `!accountage @name` | how old someone's Twitch account is |
+| `!watchtime` · `!watchtime @name` | how long someone has watched. Counting starts when you tick it: every 5 minutes while you're live, everyone in your Twitch chat list (lurkers too) and anyone who chatted on Kick, YouTube or TikTok gets 5 minutes |
+| `!clip` | makes a Twitch clip of the last moments and posts the link. One a minute for the whole chat; works while you're live on Twitch. Your own `!clip` command, if you have one, wins |
+
+**📺 Ad warnings (Twitch)**, under the Thank-you messages, tell your Twitch chat about ad breaks so viewers stay:
+
+1. Tick **Before the ad**, pick **1, 2, 3 or 5 min before**, and change the words if you like (`{mins}` = minutes until the ad, `{secs}` = how long it runs).
+2. Tick **When it starts** and **When it's over** if you want those too.
+3. The first time, sign in to Twitch again (**Connections → Twitch → Sign in with Twitch**) so Command Center can see your ad schedule. The card says when it's needed, and shows when your next ad is while you're live.
+4. **Send a test to my Twitch chat** posts the "before" message right away.
+
+The chatbot has to be on. All three start off.
+
 **Built-in commands** (each can be switched off):
 
 | Command | Who | Does |
@@ -695,7 +773,7 @@ The point games use **Loyalty points** (section 11) and need points and the chat
 | 🎰 **Salvage Run** | slot machine | `!salvage` | cost (100), reel symbols (🛰️ ☄️ 🚀 💠 ⭐, or your own emoji or words), three-the-same pays 10×, two-the-same pays 1× (fuel back), cooldown |
 | ⚔️ **Ion Duel** | duel between two viewers | `!duel @name 500`, then `!engage` or `!evade` | smallest/biggest duel, seconds to accept (60), cooldown, every reply |
 | 📦 **Supply Drop** | raffle | mods: `!drop 3000` (or `!drop 3000 120` for 120 seconds); viewers: `!claim` | usual prize (1,000), seconds to claim (60), number of winners, every reply |
-| 🚀 **Launch Alert** | go-live announcement | (automatic) | the message, which platforms, send when Twitch says you're live and/or when OBS starts streaming |
+| 🚀 **Launch Alert** | go-live announcement | (automatic) | the message, which platforms, send when Twitch says you're live and/or when your streaming app starts streaming |
 
 **⚔️ Fleet Battles** sit under the other modules. They start switched off; turn each on with the toggle on its card.
 
@@ -728,7 +806,7 @@ Fill-ins for the games are listed at the top of each Edit window. For example, H
    - **Twitch channel point reward** (optional, or instead of the command): make the reward on Twitch first (Creator Dashboard → Viewer Rewards → Channel Points → Manage Rewards → **Add New Custom Reward**), then type its title here exactly, e.g. `Enter the giveaway`. Needs your Twitch sign-in on Connections.
    - **Allow multiple entries** (see below), **who can join** (Everyone, or Subs, VIPs and mods only) and **platforms** (none ticked = all).
 3. **What the chatbot says:** the messages for the start, entries closing and the winner (see below).
-4. **Show it on stream (one time):** press **Make the giveaway overlay**, then in the studio press **Copy OBS link**. In OBS: Sources → **+** → **Browser**, paste the link, width `1920`, height `1080`, and tick **Control audio via OBS**. Nothing shows until a giveaway is running.
+4. **Show it on stream (one time):** press **Make the giveaway overlay**, then in the studio press **Copy overlay link**. In OBS: Sources → **+** → **Browser**, paste the link, width `1920`, height `1080`, and tick **Control audio via OBS**. Nothing shows until a giveaway is running.
 
 **Run a giveaway:**
 1. Press **▶ Start giveaway**. The countdown appears on stream and the chatbot announces it.
@@ -759,17 +837,17 @@ A countdown on stream that you or your mods start from chat, any time.
 | Type in chat | What happens |
 |---|---|
 | `!timer 5` | 5 minutes |
-| `!timer 90s` · `!timer 1:30` · `!timer 1h` | 90 seconds, 1 min 30 sec, 1 hour |
+| `!timer 90s` · `!timer 1:30` · `!timer 1h` · `!timer 12 hours` · `!timer 1h 30m` | 90 seconds, 1 min 30 sec, 1 hour, 12 hours, 1 hour 30 minutes (up to 30 days) |
 | `!timer 10 BRB` | 10 minutes with the title **BRB** |
 | `!timer +2` · `!timer -1` | add 2 minutes, take 1 away |
 | `!timer pause` · `!timer resume` | pause and carry on |
 | `!timer stop` | cancel it |
 
-Typing a new time replaces the running timer. Timers have no real limit, so a long subathon fits (the most is 30 days, so a typo can't set one for years).
+Typing a new time replaces the running timer.
 
-**Subathon:** under **Chat timer → Add time from stream events**, tick it and set how much time each sub, gifted sub, 100 bits, follow, tip, raid, reward or TikTok gift adds (for example **Gifted subs: + 60 sec per 1**, **Bits: + 30 sec per 100**). It only adds while a timer is running. **Try** adds a row's time right away to check it, and the overlay shows **+1:00 · name** each time.
+**Set it up once:** **Dashboard → Chat modules → Chat timer**, press **Make the timer overlay**, then **Copy overlay link** in the studio and add it to OBS as a Browser source. Change its look in the studio: big numbers, a draining bar or a ring, title, text at zero, a warning colour for the last seconds, a sound at zero, hide it a few seconds after zero, font, size and colours.
 
-**Set it up once:** **Dashboard → Chat modules → Chat timer**, press **Make the timer overlay**, then **Copy OBS link** in the studio and add it to OBS as a Browser source. Change its look in the studio: big numbers, a draining bar or a ring, title, text at zero, a warning colour for the last seconds, a sound at zero, hide it a few seconds after zero, font, size and colours.
+**Add time from stream events (subathon style):** off until you turn it on. Open **Add time from stream events** on the Chat timer card, switch it on, then tick what adds time and how much: e.g. **+30 sec per 100 bits**, **+60 sec each** sub, **+60 sec per 1** gifted sub, **+60 sec per $5** in tips, follows, raids (per raider), Power-ups, Super Chats, TikTok gifts (per coins), likes and shares, or a Channel points reward by name. It works on every platform Command Center sees (Twitch, Kick, YouTube, TikTok), only while a timer is running (tick **Add time while the timer is paused too** if you want). Amounts add up, so 500 bits at +30 sec per 100 adds 2:30. **Most time the timer can reach** stops it running away. **Try** adds that much right now; test alerts never add time. **Say it in chat** posts e.g. "⏱ +2 minutes 30 seconds from sarah_buugg92 (500 bits)! 14 minutes left." The overlay shows a quick **+2:30 · name** (switch off with **Show "+0:30 · name"** in the widget).
 
 **Who can use it:** Mods (default), Mods and VIPs, or Everyone. You can always. Rename the command if you like. The **Console** has quick 1 / 5 / 10 / 15 / 30 min buttons, a box for any time, **+1 min**, **−1 min**, **Pause** and **Stop**. A **Hyperwave Deck** button can run any timer command too (e.g. `5` or `stop`).
 
@@ -789,9 +867,9 @@ Count anything on stream (deaths, wins, fails, hydration) and let you or your mo
 - **who can change it** (Mods, Mods and VIPs, or Everyone; you always can; anyone can type just `!deaths` to see it),
 - what **+** and **−** change it by, **Never go below 0**, and whether to **say the number in chat** (with your own message: `{name}` `{value}` `{user}`).
 
-**On stream:** **Make a counter overlay** makes one OBS source with the counter in it. Or add the **Counter** widget to any overlay, set **Counts** to **A chat counter**, and type its command (e.g. `deaths`). Pick any counter style (big number, rolling numbers, badge…) and a Look. It pops a little each time it changes.
+**On stream:** **Make a counter overlay** makes one overlay with the counter in it. Or add the **Counter** widget to any overlay, set **Counts** to **A chat counter**, and type its command (e.g. `deaths`). Pick any counter style (big number, rolling numbers, badge…) and a Look. It pops a little each time it changes.
 
-**Add to it by itself:** under each counter, **+ Add a rule** makes it count on its own, on top of chat and buttons. For example *Add 1 for every 5 gifted subs*, *Add 1 for every 400 bits*, *Add 1 for every $10 in tips*, or *Add 2 for every* redeem of a channel point reward. Amounts add up across the stream (3 gifted, then 2 more = 5 → +1), and a minus number takes away. Each new stream starts from 0, unless you tick **Keep counting toward the next one between streams**. Under each rule you can see how far along it is (*3 / 5 gifted subs toward the next +1*). Test alerts from the Alerts page never count; **Try it** sends a pretend amount through a rule so you can watch it work. **What changed it** lists the last changes and why (which rule and whose bits or subs, a chat command, a Stream Deck key, a deck button or the dashboard).
+**Add to it by itself:** under each counter, **+ Add a rule** makes it count on its own, on top of chat and buttons. For example *Add 1 for every 5 gifted subs*, *Add 1 for every 400 bits*, *Add 1 for every $10 in tips*, or *Add 2 for every* redeem of a channel point reward. A **bits on Power-ups** rule counts every Power-up, or pick one (Gigantify an Emote, Message Effects, On-Screen Celebration or your own custom Power-up) in the box next to it. Amounts add up across the stream (3 gifted, then 2 more = 5 → +1), and a minus number takes away. Each new stream starts from 0, unless you tick **Keep counting toward the next one between streams**. Under each rule you can see how far along it is (*3 / 5 gifted subs toward the next +1*). Test alerts from the Alerts page never count; **Try it** sends a pretend amount through a rule so you can watch it work. **What changed it** lists the last changes and why (which rule and whose bits or subs, a chat command, a Stream Deck key, a deck button or the dashboard).
 
 **Buttons:**
 - The **− / +** buttons, the number box and **Reset** on the dashboard change it straight away.
@@ -877,15 +955,29 @@ Sensors keeps its own address, **http://localhost:7490**, so the redirect URLs i
 
 ---
 
-## 14. OBS & Stream Deck, Music and Chat overlay
+## 14. Streaming app, Hyperwave Deck, Music and Chat overlay
+
+### Streaming app: OBS or Meld Studio
+
+On **Connections → 🎬 Streaming app**, connect the one you stream with. If both are connected, OBS is used. Scene buttons, the Hyperwave Deck and your Elgato Stream Deck work with either.
+
+**OBS:** in OBS, **Tools → WebSocket Server Settings** → tick **Enable WebSocket server**, Port `4455`, click **Show Connect Info** to copy the password. In Command Center, tick **Connect to OBS** and fill in the address, port and password.
+
+**Meld Studio:**
+
+1. In Meld Studio, open **Settings → Advanced** and turn on **Allow remote connections**.
+2. In Command Center, go to **Connections → Meld Studio** and tick **Connect to Meld Studio** (Address `127.0.0.1`, Port `13376`).
+3. When it says **Connected**, the dashboard scene buttons and the Hyperwave Deck buttons (scene, show/hide a layer, mute a track, record, go live, stop stream) use Meld. If OBS is connected too, OBS is used first.
+4. For overlays, add a **Browser** layer in Meld, paste the same link you'd use in OBS (for example `http://127.0.0.1:7580/alerts`) and size it to **1920 × 1080**.
+
 
 Everything from Hyperwave Station 2.0 is built in, as three tools under **Hyperwave tools** in the menu.
 
-**▦ OBS & Stream Deck** is its own Command Center page:
-1. **OBS:** the connection itself is on **Connections → OBS**. This page has the **Clip** settings: keep the replay buffer running, save the replay to your PC, also make a Twitch clip, and the Streamer.bot action used for Twitch clips.
+**▦ Hyperwave Deck** is its own Command Center page:
+1. **The Clip button:** with OBS, Clip saves OBS's replay buffer (keep it running, save it to your PC); with Meld Studio, Clip saves Meld's own clip. You can also make a Twitch clip, and pick the Streamer.bot action used for Twitch clips.
 2. **Chat on the deck:** the deck shows chat from every platform you've connected on Connections (the same chat as the Command Center page and the chat dock). Add your **quick replies** here (one per line, up to 12). Where replies are posted from is **Connections → Chat replies**.
 3. **Phones and tablets:** tick **Let phones and tablets on my Wi-Fi open the deck**, then scan the QR code. With **Show advanced settings** on, you can also type or generate your own **deck passkey** (6–64 letters, numbers, dashes or underscores) and change the port (default `7582`).
-4. **Sounds:** **Add the sound player to all my OBS scenes** adds the invisible **Hyperwave Sounds** browser source. **Play a test beep** checks it.
+4. **Sounds:** with OBS, **Add the sound player to all my OBS scenes** adds the invisible **Hyperwave Sounds** browser source. With Meld Studio, add the sound player link as a **Browser** layer in each scene. **Play a test beep** checks it.
 5. **Change your category:** shows whether Twitch and Kick are ready (signed in on Connections).
 6. **Elgato Stream Deck:** pick what the button does, copy the link, then in the Stream Deck app use **System → Website** with **GET request in background** ticked.
 
@@ -895,18 +987,21 @@ Everything from Hyperwave Station 2.0 is built in, as three tools under **Hyperw
 
 **Song requests in chat:** see **Chatbot → ♫ Song requests** (section 9).
 
+**Music overlay on stream:** open the music designer, style it, then click **Add to OBS** (it goes into the scene you're on at the right size). **Meld Studio:** **Copy overlay link**, add a **Browser** layer, paste it and use the size the designer shows. It's a **live link**: later changes in the designer show on stream by themselves. An older link from before 0.9.8 still works; click **Switch it to the live link** in the designer.
+
 **"Now playing" messages** (bottom of the Music page):
 - **Hide "Now playing" in my chat overlay** stops every Hyperwave Chat overlay from showing each new song (song requests still show). Each chat design also has its own **Announce each new song** switch.
-- **Stream activity in your chat:** follows, subs, gifted subs, bits, Kicks, Power-ups, raids, tips, Super Chats, channel point rewards and TikTok gifts, shares and likes show up as their own lines in the chat overlay, with the platform's logo, in their own colour. It's on by default; to switch it off (or change its colour), open the chat overlay's settings → **Stream activity** → **Show stream activity in chat**. Needs Command Center running.
 - **Say each new song in chat** posts your "Now playing" line (reworded under **Song request replies**) a few seconds after a song starts, so skipping through songs doesn't flood chat. **Post it in** every platform you're streaming on, or just Twitch, Kick or YouTube. It only posts while you're live unless you tick **Also when I'm not live**. Kick and YouTube posts go through Streamer.bot; TikTok doesn't let apps post.
 
 **Platform logos in chat:** the Hyperwave Chat designer's **Platform marker** has **Round logo** (the default now), Name tag, Colored dot or Hidden. The logos are drawn at the size of the chat text, so they grow and shrink with it. If your OBS link was made before 0.9.0, pick **Round logo** and copy the link again.
 
 **💬 Chat overlay** is its own page:
-1. Click **Open the chat designer ↗**, pick a look, drag the chat where you want it, and click **Copy link**.
-2. In OBS: **+** under Sources → **Browser** → OK. Paste the link into **URL**, Width `1920`, Height `1080`, OK.
+1. Click **Open the chat designer ↗**, pick a look and drag the chat where you want it. It saves by itself.
+2. **OBS:** click **Add to OBS** in the designer. It goes into the scene you're on, cropped to just the chat, so you can drag it around. **Meld Studio:** click **Copy link**, add a **Browser** layer, paste it and set the size the designer shows (usually `1920` × `1080`).
 
-Changed the design? **Copy link** again and paste it into the same source. If your **Main HUD** overlay (which has its own chat box) is in OBS too, click **Take the chat out of my Main HUD** so chat doesn't show twice. Rather have one source for everything? **Other way** puts your design inside the Main HUD instead.
+The designer has 31 starting styles (Style tab), 11 bubble shapes, textures, 7 name styles, 36 entrances, 16 exits and **Keep moving** effects (float, sway, breathe, glow, shimmer, hologram, jitter) on the Motion tab. It's a **live link**: change the design any time and it shows on stream by itself in a couple of seconds, no new link needed. Using an older link from before 0.9.8? It still works; click **Switch it to the live link** in the designer. Several chat overlays (Main, BRB…)? Give each its own **Overlay name**. If your **Main HUD** overlay (which has its own chat box) is in OBS too, click **Take the chat out of my Main HUD** so chat doesn't show twice. Rather have one source for everything? **Other way** puts your design inside the Main HUD instead.
+
+**Stream activity in your chat:** follows, subs, gifted subs, bits, Kicks, Power-ups, raids, tips, Super Chats, channel point rewards and TikTok gifts, shares and likes show up as their own lines in the chat overlay, with the platform's logo, in their own colour. It's on by default; to switch it off (or change its colour), open the chat overlay's settings → **Stream activity** → **Show stream activity in chat**. Needs Command Center running.
 
 In the designer, under **Chat sources**, set **YouTube** and **TikTok** to **Through Hyperwave Command Center** (the default for new designs) to show the YouTube and TikTok chat Command Center reads itself. That's **watch only**: those messages show on your overlay, but nothing is posted back to YouTube or TikTok (posting in YouTube chat needs Streamer.bot; TikTok doesn't allow it at all). Command Center has to be running for them to show.
 
@@ -925,6 +1020,29 @@ Open **Clips** in the menu. Every clip you take shows up there: the OBS replay t
 - **Make vertical** makes a 1080 × 1920 copy for Shorts, Reels and TikTok. Pick **Center**, **Webcam on top** (drag the box over your webcam, drag its corner to resize) or **Whole video, blurred sides**, and set where it starts and ends. The first time, Command Center downloads the free ffmpeg video tool (about 150 MB).
 - **Post** sends a clip to the places you've linked under **Clips → Social connections**: YouTube (Shorts and videos, using the Google sign-in from Sensors), your Facebook Page and Instagram Reels (your own free Meta app), Bluesky (an app password) and Discord (a channel webhook). Each post shows its progress at the top of the page, then a ✓ (with a link to the post where the site gives one). TikTok and X don't allow personal tools to post: use **⬇ Download** and upload it there yourself.
 - **🗑** removes a clip from the list. Videos you dropped in are deleted; OBS replays, saved Twitch clips and clips from your folder stay on your PC.
+
+### ⌖ Hyperwave HUD
+
+Open **Hyperwave HUD** in the menu (under **Hyperwave tools**). Your viewers pop HUD effects over your gameplay with a channel points reward or a Power-up.
+
+**Set it up once:** copy the link on the page (`http://127.0.0.1:7580/hud`). In OBS or Meld add a **Browser** source, paste it, set it to **1920 × 1080**, tick **Control audio via OBS**, and put it on top of your gameplay in every scene you want effects in.
+
+**Make an effect:** click **+ Add a HUD effect**, then:
+- **Set off by:** **Channel points** (a Twitch or Kick reward) or **Power-up** (Twitch's Gigantify an Emote, Message Effects, On-Screen Celebration, or your own custom Power-ups). **Which one** lists your rewards; leave it empty to use the effect for any reward (or any Power-up). An effect for one exact reward wins over an "any" one.
+- **Look:** Target lock, Red alert, Scanner sweep, Signal glitch, Hull damage, Hyperspace warp, Incoming transmission, Night vision, or **My media only**.
+- **Words:** big and small words can use `{user}` `{item}` `{message}` `{amount}`. The viewer's message shows under them unless you put `{message}` in the words.
+- **Seconds on screen, sound, volume and cooldown** (seconds before the effect can play again).
+- **Your picture, GIF or video:** **🖼 Choose or upload…** uses the same media library as the Alerts page (PNG, JPG, GIF, WebP up to 8 MB, WebM or MP4 video up to 40 MB; WebM keeps transparency). **Where it shows:** **Whole screen** (over the gameplay, behind the words), **Middle of the screen** (above the words, with a size slider) or **In the words box**. For videos you can **Play the video's own sound** and **Stay on screen until the video ends** (60 seconds at most).
+- **Tag line** changes the small words on top (like TARGET LOCKED), and **No words box** shows just the look and your media.
+- **🎵 Your own sound…** uploads or picks one of your own sounds.
+
+**Show it on my screen (Windows):** under **Show it on my screen**, switch on **Show HUD effects on my screen** and pick **Which screen**. Effects then pop up right over the game you're playing on that screen, see-through, and your clicks go straight through to the game; nothing sits there between effects. Sounds play there only if you tick **Play the sounds on my screen too** (OBS already plays them for the stream). It works over games in borderless or windowed mode; games in exclusive fullscreen draw over everything. If OBS captures that whole screen with a Display Capture, viewers see the effects from there, so leave the HUD Browser source out of that scene.
+
+**▶ Preview** plays the effect in the page (only you see it). **Send a test** shows it on stream. **■ Clear the HUD** stops what's showing.
+
+**Alerts on the HUD:** switch on **Show alerts on the HUD too** and follows, subs, gifts, bits, Power-ups, raids, tips and the rest also pop up small on the HUD, near the edge of the screen. Your alert box keeps playing them as always. Pick a **Look**: **Incoming transmission**, **Sensor ping**, **Target tag**, **Comms ticker**, **Fleet card**, or **A small look per alert type** (follows ping, subs come in as a transmission, gifts and tips as a fleet card, bits and Power-ups get tagged, raids run along the top). Keep **Each alert type's own colour** ticked, or untick it and pick one colour for all. An alert switched off on the Alerts page stays off. Test it with **Send a test** on the Alerts page.
+
+One effect plays at a time and the rest wait their turn (set how many can wait). When the HUD source isn't in the scene that's showing, effects aren't saved up for later. Everything starts off until you add an effect or flip the switch.
 
 ## 15. Coming from Hyperwave Station or Hyperwave Sensors
 
@@ -953,7 +1071,7 @@ The Command Center page also shows a **bring your setup over** link when it find
 - **Hyperwave Station 3.0 and later** are music only, but they keep your old deck, OBS, Streamer.bot and chat settings in their settings file, so everything above still comes over.
 - Command uses ports **7580 / 7581 / 7582** and Station uses **7575 / 7576 / 7577**, so you can run both while you test.
 - **When Station isn't running,** Command Center also answers on Station's overlay address (`127.0.0.1:7575`), so chat and Now Playing browser sources made for Station keep working without changes.
-- Streamer.bot actions that send requests to Station (port **7575**, e.g. `/api/sr` for song requests) should be changed to `7580` when you switch over for good.
+- **Turn off the old Streamer.bot "Spotify song request" action** (the `Hyperwave-Spotify.cs` that came with older versions). Command Center takes song requests from chat and channel points by itself (**Chatbot → ♫ Song requests**), and that old action makes extra Spotify requests. It's no longer included. Other Streamer.bot actions that called Station (port **7575**) should be changed to `7580`.
 
 ### Hyperwave Sensors
 
@@ -990,6 +1108,8 @@ These count in your stats, credits and points like any other event. Use the **Te
 
 ## 17. Where your settings live, and backups
 
+**Your uploads are copies.** Every picture, GIF, sound or video you upload is copied into the `hyperwave-media` folder next to `HyperwaveCommand.exe`, sorted into `pictures`, `sounds` and `videos`. You can move or delete the original file afterwards: Command Center only uses its own copy, and backups and updates keep them.
+
 Next to the app (or in `%APPDATA%\HyperwaveCommand` if that folder is read-only):
 
 | File / folder | Holds |
@@ -1004,6 +1124,7 @@ Next to the app (or in `%APPDATA%\HyperwaveCommand` if that folder is read-only)
 | `command-data\sensors\` | Sensors' settings and sign-ins (`config.json`) and its history, stream summaries and earnings (`data\`) |
 | `overlays\` | the Station chat and Now Playing overlays that run without the app |
 | `hyperwave-command.log` | what the Console page shows (the last run is `hyperwave-command.old.log`) |
+| `logs\` | each stream's log (`stream 2026-11-13 19-30 (2h 15m).log`) and each run's log, kept for 6 months |
 
 **Backup:** copy those files and folders somewhere safe. To move to a new PC, copy them next to the app there. `hyperwave-command.json` holds your sign-ins, so **don't share it**.
 
@@ -1041,7 +1162,7 @@ Moving to a new PC:
 | **7575** | Station's old overlay address, only while Station isn't running | this PC only, overlays only |
 
 Command keeps Hyperwave Station's protections:
-- Only Command's own pages and OBS can use the dashboard and live events. Other websites are blocked, including through tricks like DNS rebinding and hidden frames.
+- Only Command's own pages and your streaming app can use the dashboard and live events. Other websites are blocked, including through tricks like DNS rebinding and hidden frames.
 - Everything people type (chat, names, tip messages) is shown as plain text and can never run as code in your overlays.
 - Pictures and sounds load only from your own uploads or `https://` links.
 - Twitch and Kick sign-ins use the official sign-in pages. Command never sees your password.
@@ -1054,7 +1175,7 @@ Command keeps Hyperwave Station's protections:
 |---|---|
 | Overlay is blank in OBS | Check Command Center is running (its icon is in the tray). Open the overlay link in your browser: a note in the corner says what's wrong (these notes never show inside OBS). |
 | Overlays stopped working after an update | You don't need new links: they never change between versions. Right-click the source in OBS → **Properties** → **Refresh cache of current page**. To stop it happening, start Command Center before OBS (**Settings → Start with Windows**), and always update with the built-in updater or into the same folder (your settings live next to `HyperwaveCommand.exe`, so a new folder starts an empty setup). |
-| Test alerts don't show in OBS | Read the line under **Send a test to OBS**: it says what's wrong. **Nothing showed it** means no overlay is open: add a Browser source with your overlay link (or `http://127.0.0.1:7580/alerts`, 1920 × 1080), and make sure OBS runs on the same PC. **No OBS source got it** means the Browser source is hidden, in another scene, or needs a right-click → **Refresh**. |
+| Test alerts don't show on stream | Read the line under **Send a test to stream**: it says what's wrong. **Nothing showed it** means no overlay is open: add a Browser source with your overlay link (or `http://127.0.0.1:7580/alerts`, 1920 × 1080), and make sure OBS runs on the same PC. **No OBS source got it** means the Browser source is hidden, in another scene, or needs a right-click → **Refresh**. |
 | No sound from alerts on stream | Sounds play from the alerts Browser source in OBS. Tick **Control audio via OBS** in its Properties (or click **Turn it on for me** in the Alerts page's 🔊 Sound box), and check it isn't muted in the Audio Mixer. |
 | A greeting doesn't post in chat | Click **Test** on that person: it says whether the chat post worked and why not (usually the Twitch sign-in or **Connections → Chat replies**). Each person is greeted once per stream; **Greet again** resets it. |
 | Twitch alerts don't arrive | **Connections → Twitch** should show **✓ Listening for:** with your events. If it lists **Not available**, click **Sign in again** to give Command the missing permission. |
@@ -1085,7 +1206,7 @@ Command keeps Hyperwave Station's protections:
 
 ### If your antivirus blocks Command Center
 
-Command Center is free and made by one streamer, so it isn't signed by a big software company. Now and then an antivirus mistakes a new version for a threat and removes it, usually right after an update. Nothing is wrong with your PC or your settings.
+Command Center is made by one streamer, so it isn't signed by a big software company. Now and then an antivirus mistakes a new version for a threat and removes it, usually right after an update. Nothing is wrong with your PC or your settings.
 
 1. Open your antivirus. For Windows Security: **Start → Windows Security → Virus & threat protection → Protection history**. Other antivirus apps call it **Quarantine**, **Vault** or **Threat history**.
 2. Find `HyperwaveCommand.exe` and choose **Restore** or **Allow on device**.
@@ -1122,19 +1243,40 @@ Command Center checks **github.com/TaiiRepublic/Hyperwave-Command** for new vers
 - **Never touched:** settings, sign-ins, alerts, overlays, points, Sensors history, uploads and the `web` folder.
 - **Settings → Updates:** turn the checks off, **Check now**, open the releases on GitHub, or download the updater.
 - **On an older version or a new PC?** Download **HyperwaveCommandUpdater.exe** and double-click it. It finds your install (or asks where), closes a running copy, installs the newest version, keeps your settings and starts it again.
+- **Testers:** a test build (it says **TEST 20** or so next to the version) gets each new test build the same way, as an update in the app: settings stay, nothing to unzip. When the full release is out, it moves to that. Everyone else never sees test builds.
+- **Pages in the `web` folder:** your own copy of a page is only used if it was made for the version you're running. A copy left over from another version is ignored (the Console says so), so it can't leave your overlays blank after an update.
 
 ---
 
 ## 21. Roadmap
 
-Ideas for the next beta builds, roughly in order. Each one gets its own version number when it ships.
+Where Hyperwave Command Center is headed. Each step gets its own version number when it ships.
 
-- **First-run wizard** that walks through Connections, adds the overlay to OBS for you (through the OBS connection), and fires a test.
-- **Text-to-speech** for tips and cheers, with a word filter and a minimum amount.
-- **Giveaways:** keyword entry from all four chats, points tickets, a fair draw with a winner alert.
-- **Chat games:** bring Homeworld Fleet Battles, trivia and Phasmo betting into the bot, with points.
-- **Custom widgets:** paste your own HTML/CSS/JS as a sandboxed widget, then share widget and overlay **theme packs** (one file with the overlay, alerts and pictures).
-- **Hyperwave Cloud (optional):** a hosted relay so the bot and overlays keep running when your PC is off. It would also handle official Kick webhooks, a public tip page through a payment provider (Stripe or PayPal handle the money), and Streamer.bot-free YouTube. This needs hosting costs and real security work, so it comes after the local app is solid.
+**0.9.8: the next release.** Room lights, real chat badges, Bits Power-ups, the new Alerts page, text-to-speech for alerts, goal messages, Clips and Raid out. It goes out once the testers on 0.9.7.8 and the 0.9.8 beta have had their round and what they found is fixed.
+
+**0.9.9: getting ready for 1.0.** No big new features. This one is about making everything easy to find and easy to use:
+- **Pages regrouped by what you're doing.** Anything that posts in chat lives under Chatbot, anything on screen under Alerts and Overlays, and so on.
+- **Every page works the same way:** sections you can fold away, settings that save by themselves, and **Send a test** with **Stop test alerts** wherever there's something to test.
+- **"Streaming app" instead of "OBS"** wherever it means OBS or Meld Studio, with steps only for the app you use.
+- **One chat engine:** the Chat widget and the Chat overlay designer draw chat the same way, with the same settings.
+- **Less Streamer.bot:** YouTube chat replies straight to YouTube, and more tip services connected directly. Streamer.bot stays as an optional extra.
+- **Old leftover pages removed**, so there's one way to do each thing.
+- **A clearer first start:** when to open Command Center (before OBS or Meld Studio, or with Windows) and a check that everything's connected.
+
+**1.0: the first stable release.**
+- Runs for days without slowing down or using more and more memory.
+- Every problem says what happened and what to do, in plain words.
+- Renaming or moving anything (a counter, a command, an overlay, the app folder) never breaks something else.
+- Updating from any 0.9 version keeps all your settings, alerts, overlays and commands.
+- A fresh walkthrough of this README and the setup steps.
+
+**After 1.0 (ideas, not promises):**
+- A home page you can arrange yourself (move, add and remove cards).
+- More lights: Philips Hue, Nanoleaf, LIFX and Elgato.
+- More music sources besides Spotify.
+- Custom widgets (your own HTML/CSS/JS, kept in a safe box) and theme packs to share a whole look in one file.
+- A stream review after each stream, built from Sensors data.
+- **Hyperwave Cloud (optional):** a hosted relay so the bot and overlays keep running when your PC is off. That needs hosting costs and serious security work, so it comes last.
 
 ---
 
@@ -1147,5 +1289,5 @@ Made by **TaiiRepublic**: twitch.tv/taiirepublic · kick.com/taiirepublic. o7
 - Includes Hyperwave Station 2.0 and Hyperwave Sensors.
 - Fonts: **Chakra Petch** and **Inter**, SIL Open Font License 1.1 (see `licenses/`).
 - Open-source components and their licences are listed in `licenses/THIRD-PARTY-NOTICES.txt`.
-- Free to use; see `LICENSE.txt`.
+- License: see `LICENSE.txt`.
 - Homeworld is a trademark of its owners. Hyperwave Command Center is a fan-made, unofficial tool and isn't affiliated with or endorsed by them.
